@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Judge Queue · VEX IQ · V5RC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-btn" class="icon-btn hidden" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Default Brand Title -->
+      <div id="brand-header" class="brand-header">
+        <div class="brand-logo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="16" y2="12"></line>
+            <line x1="4" y1="17" x2="12" y2="17"></line>
+          </svg>
+        </div>
+        <span class="brand-title">Judge Queue</span>
+        <span class="brand-sub">VEX IQ · V5RC</span>
+      </div>
+
+      <!-- Active Role Header (Shown after Sign In) -->
+      <div id="role-header" class="role-header hidden">
+        <div id="header-avatar" class="avatar-sm"></div>
+        <div class="role-info">
+          <div class="role-title-row">
+            <span id="header-role-name" class="role-name">Judge Advisor</span>
+            <span class="live-badge"><span class="dot-green"></span> Live</span>
+            <button id="signout-btn" class="link-btn">Sign out</button>
+          </div>
+          <span id="header-user-name" class="user-subname"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+        <svg id="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: DOOR SELECTION -->
+  <main id="view-doors" class="container">
+    <section class="hero-header">
+      <h1>Who are you?</h1>
+      <p class="muted">Choose your door</p>
+    </section>
+
+    <div class="section-label">TEAM</div>
+    <button class="door-card door-wide" data-door="team">
+      <div class="avatar-box bg-sky" data-avatar="team"></div>
+      <div class="door-text">
+        <div class="door-title">Team</div>
+        <div class="door-desc">Check your judging status</div>
+      </div>
+      <span class="chevron">›</span>
+    </button>
+    <p class="helper-caption">Opens the team ticket</p>
+
+    <div class="section-label">STAFF</div>
+    <div class="staff-grid">
+      <button class="door-card door-tile" data-door="judge">
+        <div class="avatar-box bg-blue" data-avatar="judge"></div>
+        <div class="door-title">Judge</div>
+      </button>
+      <button class="door-card door-tile" data-door="referee">
+        <div class="avatar-box bg-orange" data-avatar="referee"></div>
+        <div class="door-title">Referee</div>
+      </button>
+      <button class="door-card door-tile" data-door="queuedesk">
+        <div class="avatar-box bg-teal" data-avatar="queuedesk"></div>
+        <div class="door-title">Queue desk</div>
+      </button>
+      <button class="door-card door-tile" data-door="coordinator">
+        <div class="avatar-box bg-indigo" data-avatar="coordinator"></div>
+        <div class="door-title">Coordinator</div>
+      </button>
+      <button class="door-card door-tile" data-door="advisor">
+        <div class="avatar-box bg-purple" data-avatar="advisor"></div>
+        <div class="door-title">Judge Advisor</div>
+      </button>
+      <button class="door-card door-tile" data-door="marketing">
+        <div class="avatar-box bg-pink" data-avatar="marketing"></div>
+        <div class="door-title">Marketing</div>
+      </button>
+    </div>
+
+    <div class="section-label">PUBLIC</div>
+    <button class="door-card door-wide" data-door="liveboard">
+      <div class="avatar-box bg-slate" data-avatar="liveboard"></div>
+      <div class="door-text">
+        <div class="door-title">Live board <span class="pill-live">LIVE</span></div>
+        <div class="door-desc">See every team's judging status</div>
+      </div>
+      <span class="chevron">›</span>
+    </button>
+    <p class="helper-caption">Each team shows on the board as a tile in one of these colours.</p>
+  </main>
+
+  <!-- VIEW 2: LANYARD SIGN-IN -->
+  <section id="view-signin" class="container hidden">
+    <button id="back-to-doors" class="back-btn">← Back to all doors</button>
+
+    <div class="lanyard-card">
+      <div id="lanyard-top" class="lanyard-header bg-purple">
+        <div class="lanyard-slot"></div>
+        <div class="lanyard-meta">
+          <span>Judge Queue</span>
+          <span id="lanyard-role-caps">JUDGE ADVISOR</span>
+        </div>
+        <div id="lanyard-avatar" class="avatar-lg"></div>
+        <div id="lanyard-role-label" class="lanyard-role-name">Judge Advisor</div>
+      </div>
+
+      <!-- Form State -->
+      <form id="signin-form" class="lanyard-body">
+        <h2 id="signin-heading">Judge Advisor sign in</h2>
+        <p id="signin-desc" class="muted">Judge Advisors sign in here to run the event.</p>
+
+        <div class="form-group">
+          <label for="access-code">Access code</label>
+          <input type="text" id="access-code" class="input-code" placeholder="ENTER CODE" required />
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="staff-name">Your name</label>
+            <span class="muted">Optional</span>
+          </div>
+          <input type="text" id="staff-name" class="input-text" placeholder="e.g. Alex" />
+          <small class="muted">Shown on the activity log.</small>
+        </div>
+
+        <p id="signin-error" class="error-text hidden">Invalid access code. Try JAADMIN26</p>
+        <button type="submit" class="btn-primary full-width">Sign in</button>
+      </form>
+
+      <!-- Verified Transition State -->
+      <div id="verified-state" class="verified-box hidden">
+        <div class="verified-inner">
+          <div class="verified-avatar-wrap">
+            <div id="verified-avatar" class="avatar-xl"></div>
+            <span class="verified-stamp">VERIFIED</span>
+          </div>
+          <h2 id="verified-title">Signed in as Judge Advisor</h2>
+          <p class="muted">Opening the queue...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: MAIN DASHBOARD WORKSPACE -->
+  <section id="view-app" class="hidden">
+    <!-- Subheader Bar -->
+    <div class="subbar">
+      <div class="subbar-left">
+        <span id="subbar-icon">⊞</span>
+        <span id="subbar-title">Floor</span>
+      </div>
+      <div id="subbar-badge" class="subbar-right">1 requesting</div>
+    </div>
+
+    <!-- Dynamic Section Content -->
+    <div id="app-content" class="container"></div>
+  </section>
+
+  <!-- SLIDE-UP SECTIONS DRAWER -->
+  <div id="drawer-backdrop" class="backdrop hidden"></div>
+  <aside id="sections-drawer" class="drawer hidden">
+    <div class="drawer-handle"></div>
+    <div class="drawer-header">
+      <h2>Sections</h2>
+      <button id="close-drawer" class="icon-btn">✕</button>
+    </div>
+
+    <div class="drawer-scroll">
+      <div class="drawer-group-label">LIVE</div>
+      <button class="nav-item active" data-section="floor">
+        <span>⊞ Floor</span>
+        <span id="nav-badge-floor" class="badge-orange">1</span>
+      </button>
+      <button class="nav-item" data-section="referee">
+        <span>⚑ Referee</span>
+        <span id="nav-badge-ref" class="muted">54</span>
+      </button>
+
+      <div class="drawer-group-label">SETUP</div>
+      <button class="nav-item" data-section="event">
+        <span>📅 Event</span>
+      </button>
+      <button class="nav-item" data-section="teams">
+        <span>👥 Teams</span>
+        <span id="nav-badge-teams" class="muted">40</span>
+      </button>
+      <button class="nav-item" data-section="panels">
+        <span>▯ Panels</span>
+        <span id="nav-badge-panels" class="muted">9</span>
+      </button>
+      <button class="nav-item" data-section="conflicts">
+        <span>⊘ Conflicts</span>
+        <span id="nav-badge-conflicts" class="muted">3</span>
+      </button>
+      <button class="nav-item" data-section="import">
+        <span>↓ Import</span>
+      </button>
+
+      <div class="drawer-group-label">RESULTS</div>
+      <button class="nav-item" data-section="scores">
+        <span>📊 Scores</span>
+      </button>
+    </div>
+
+    <div class="drawer-footer">
+      <span id="drawer-user-info" class="muted">Judge Advisor</span>
+      <button id="drawer-signout" class="link-btn">Sign out</button>
+    </div>
+  </aside>
+
+  <!-- BIG-SCREEN LIVE BOARD MODAL -->
+  <div id="bigscreen-modal" class="modal hidden">
+    <div class="modal-header">
+      <div>
+        <h2>Live Judging Board <span class="pill-live">LIVE</span></h2>
+        <p class="muted">Real-time pit status across all divisions</p>
+      </div>
+      <button id="close-bigscreen" class="btn-outline">Close Board</button>
+    </div>
+    <div id="bigscreen-grid" class="bigscreen-grid"></div>
+  </div>
+
+  <!-- Load compiled JS -->
+  <script src="app.js"></script>
+</body>
+</html>
